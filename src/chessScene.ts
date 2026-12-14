@@ -60,6 +60,7 @@ export function createChessScene(
   sceneUrl: string = DEFAULT_SCENE_URL,
 ): ChessScene {
   const scene = createScene();
+  scene.visible = false;
   const camera = createCamera(htmlElement);
   const renderer = createRenderer(htmlElement);
   const controls = createControls(camera, renderer.domElement);

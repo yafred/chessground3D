@@ -15,12 +15,13 @@ export function createLights() {
   key.shadow.bias = -0.0005;
   key.shadow.normalBias = 0.05;
   key.shadow.mapSize.set(2048, 2048);
-  key.shadow.camera.left = -5;
-  key.shadow.camera.right = 5;
+  key.shadow.camera.left = -6;
+  key.shadow.camera.right = 6;
   key.shadow.camera.top = 5;
   key.shadow.camera.bottom = -5;
   key.shadow.camera.near = 0.1;
   key.shadow.camera.far = 30;
+
   group.add(key);
 
   // Optional rim light for dark pieces

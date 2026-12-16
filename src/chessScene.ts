@@ -11,6 +11,7 @@ import {
 } from '@lichess-org/chessground/types';
 import { opposite } from '@lichess-org/chessground/util';
 import * as THREE from 'three';
+import Stats from 'three/addons/libs/stats.module.js';
 
 import { startScenePieceDrag } from './drag.js';
 import { updateCheckHighlight } from './logic/checkHighlight.js';
@@ -37,7 +38,6 @@ import { createSquarePicker } from './scene/squarePicker.js';
 import { createControls } from './systems/controls.js';
 import { registerSceneRenderStep } from './systems/renderScheduler.js';
 import { handleResize } from './systems/resize.js';
-import Stats from 'three/addons/libs/stats.module.js';
 
 const DEFAULT_SCENE_URL = new URL('/assets/scene.glb', window.location.origin).href;
 

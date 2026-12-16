@@ -37,6 +37,7 @@ import { createSquarePicker } from './scene/squarePicker.js';
 import { createControls } from './systems/controls.js';
 import { registerSceneRenderStep } from './systems/renderScheduler.js';
 import { handleResize } from './systems/resize.js';
+import Stats from 'three/addons/libs/stats.module.js';
 
 const DEFAULT_SCENE_URL = new URL('/assets/scene.glb', window.location.origin).href;
 
@@ -93,6 +94,9 @@ export function createChessScene(
   let systemShapes: readonly DrawShape[] = [];
   let userShapes: readonly DrawShape[] = [];
   let appleSquares: { x: number; z: number }[] = [];
+
+  const stats = new Stats();
+  document.body.appendChild(stats.dom);
 
   function updateAppleShapeSquares() {
     appleSquares = [];
@@ -288,6 +292,7 @@ export function createChessScene(
   );
 
   const renderStep = () => {
+    stats.update();
     const now = performance.now();
     const delta = (now - lastFrameTime) / 1000;
     lastFrameTime = now;

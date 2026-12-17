@@ -48,7 +48,8 @@ export function createMoveAnimator(board: THREE.Group, getDurationSeconds: () =>
 
   function finish(animation: MoveAnimation) {
     animation.wrapper.position.set(0, 0, 0);
-    board.attach(animation.piece);
+    // Both animation groups now have identity transforms, so preserve the piece's local rotation.
+    board.add(animation.piece);
     animationGroup.remove(animation.wrapper);
     const index = animations.indexOf(animation);
     if (index !== -1) {

@@ -137,10 +137,10 @@ export function createChessScene(
     state.animation.enabled ? state.animation.duration / 1000 : 0,
   );
 
-  // Knights are turned 180° on their vertical axis when the board is seen from black's side.
+  // Knights and bishops are turned 180° on their vertical axis from black's side.
   function updateKnightRotations() {
     const knightTurn = currentOrientation === 'black' ? Math.PI : 0;
-    for (const child of board.children) {
+    board.traverse(child => {
       if (
         child.userData.isClone &&
         (child.name === 'N' || child.name === 'n' || child.name === 'B' || child.name === 'b')
@@ -148,7 +148,7 @@ export function createChessScene(
         child.userData.baseRotationY ??= child.rotation.y;
         child.rotation.y = (child.userData.baseRotationY as number) + knightTurn;
       }
-    }
+    });
   }
 
   function setOrientation(orientation: Color) {
@@ -243,6 +243,7 @@ export function createChessScene(
   }
 
   function applyState(s: State, previousPieces?: Pieces, hasFen = true) {
+    setOrientation(s.orientation);
     // no distinction between inside and outside the board for coordinate visibility
     // we could do it by testing classes coords-in and coords-out on element body of the page
     coordinateLabels.group.visible = s.coordinates;
@@ -262,14 +263,13 @@ export function createChessScene(
         preservedPieceSquares.add(square);
       }
       piecesToScene(s.pieces, board, pieceTemplates, materialTemplates, preservedPieceSquares);
-      updateKnightRotations();
       updateApplePawnVisibility();
     }
+    updateKnightRotations();
     updateCheckHighlight(checkHighlight, s.check, s.highlight.check);
 
     interactionController.setPremoveDests(computePremoveDests(s));
 
-    setOrientation(s.orientation);
     setAllowInteractionForColors(s);
     interactionController.setState(s); // just give it all
   }
@@ -293,8 +293,6 @@ export function createChessScene(
     lastFrameTime = now;
     moveAnimator.update(delta);
     updateApplePawnVisibility();
-
-    updateKnightRotations();
 
     // Custom SVGs stay facing the camera (same as white orientation) while the board rotates.
     for (const group of [systemShapesGroup, userShapesGroup]) {
